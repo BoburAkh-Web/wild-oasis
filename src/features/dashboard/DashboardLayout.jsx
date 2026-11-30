@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import DashboardBox from "./DashboardBox";
 
 const StyledDashboardLayout = styled.div`
   display: grid;
@@ -6,3 +7,16 @@ const StyledDashboardLayout = styled.div`
   grid-template-rows: auto 34rem auto;
   gap: 2.4rem;
 `;
+
+function DashboardLayout() {
+  return (
+    <StyledDashboardLayout>
+      <DashboardBox />
+      <DashboardBox />
+      <DashboardBox />
+      <DashboardBox />
+    </StyledDashboardLayout>
+  );
+}
+
+export default DashboardLayout;
