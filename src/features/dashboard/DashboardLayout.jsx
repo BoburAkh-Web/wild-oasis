@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import DashboardBox from "./DashboardBox";
+import useBookings from "../bookings/useBookings";
 
 const StyledDashboardLayout = styled.div`
   display: grid;
@@ -9,9 +10,10 @@ const StyledDashboardLayout = styled.div`
 `;
 
 function DashboardLayout() {
+  const { count } = useBookings();
   return (
     <StyledDashboardLayout>
-      <DashboardBox />
+      <DashboardBox count={count} />
       <DashboardBox />
       <DashboardBox />
       <DashboardBox />

@@ -1,3 +1,5 @@
+import { HiBadgeCheck } from "react-icons/hi";
+import { HiOutlineCalendar, HiShoppingBag } from "react-icons/hi2";
 import styled from "styled-components";
 
 const DashboardBoxDiv = styled.div`
@@ -13,8 +15,13 @@ const DashboardBoxDiv = styled.div`
   gap: 2.4rem;
 `;
 
-function DashboardBox() {
-  return <DashboardBoxDiv>DashboardBox</DashboardBoxDiv>;
+function DashboardBox({ count }) {
+  return (
+    <DashboardBoxDiv>
+      <HiOutlineCalendar />
+      <p>{count}</p>
+    </DashboardBoxDiv>
+  );
 }
 
 export default DashboardBox;

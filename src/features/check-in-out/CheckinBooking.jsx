@@ -15,6 +15,7 @@ import { useEffect, useState } from "react";
 import { formatCurrency } from "../../utils/helpers";
 import useCheckin from "./useCheckin";
 import { isPast } from "date-fns";
+import useSettings from "../settings/useSettings";
 
 const Box = styled.div`
   /* Box */
@@ -30,6 +31,7 @@ function CheckinBooking() {
   const { checkin, isCheckingIn } = useCheckin();
   const [confirmPaid, setConfirmPaid] = useState(false);
   const [addBreakfast, setAddBreakfast] = useState(false);
+  const { settings, isLoading: isLoadingSettings } = useSettings();
   useEffect(() => setConfirmPaid(booking?.isPaid ?? false), [booking]);
   if (isLoading) return <Spinner />;
   const {
@@ -41,6 +43,11 @@ function CheckinBooking() {
     numNights,
   } = booking;
 
+  const optionalBreakfastPrice =
+    settings.breakfastPrice * numNights * numGuests;
+  const priceAndBreakfast = addBreakfast
+    ? "$" + totalPrice + "+" + "$" + optionalBreakfastPrice
+    : "";
   function handleCheckin() {
     if (!confirmPaid) return;
     checkin(bookingId);
@@ -54,18 +61,20 @@ function CheckinBooking() {
       </Row>
 
       <BookingDataBox booking={booking} />
-      <Box>
-        <Checkbox
-          checked={addBreakfast}
-          onChange={() => {
-            setAddBreakfast((add) => !add);
-            setConfirmPaid(false);
-          }}
-          id="breakfast"
-        >
-          Want to add breakfast for X?
-        </Checkbox>
-      </Box>
+      {!hasBreakfast && (
+        <Box>
+          <Checkbox
+            checked={addBreakfast}
+            onChange={() => {
+              setAddBreakfast((add) => !add);
+              setConfirmPaid(false);
+            }}
+            id="breakfast"
+          >
+            Want to add breakfast for {optionalBreakfastPrice}?
+          </Checkbox>
+        </Box>
+      )}
       <Box>
         <Checkbox
           checked={confirmPaid}
@@ -74,7 +83,10 @@ function CheckinBooking() {
           id="confirm"
         >
           I confirm that {guests.fullName} has paid total amount of{" "}
-          {formatCurrency(totalPrice)}
+          {formatCurrency(
+            `${!addBreakfast ? totalPrice : totalPrice + optionalBreakfastPrice}`,
+          )}
+          {addBreakfast ? `(${priceAndBreakfast})` : ""}
         </Checkbox>
       </Box>
       <ButtonGroup>
