@@ -33,7 +33,7 @@ function CheckinBooking() {
   const [addBreakfast, setAddBreakfast] = useState(false);
   const { settings, isLoading: isLoadingSettings } = useSettings();
   useEffect(() => setConfirmPaid(booking?.isPaid ?? false), [booking]);
-  if (isLoading) return <Spinner />;
+  if (isLoading || isLoadingSettings) return <Spinner />;
   const {
     id: bookingId,
     guests,
@@ -50,7 +50,16 @@ function CheckinBooking() {
     : "";
   function handleCheckin() {
     if (!confirmPaid) return;
-    checkin(bookingId);
+    if (addBreakfast) {
+      checkin({
+        bookingId,
+        breakfast: {
+          hasBreakfast,
+        },
+      });
+    } else {
+      checkin(bookingId);
+    }
   }
 
   return (
